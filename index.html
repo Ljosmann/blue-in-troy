@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172d29" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Blue in Troy | A very important cat errand</title>
+    <script type="module" crossorigin src="./assets/index-nI5XWOT-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BV-QQKBu.css">
+  </head>
+  <body>
+    <canvas id="game" aria-label="Blue's 3D adventure. Use WASD to move, Space to jump, E to interact, and M to meow."></canvas>
+    <div id="loading" role="status" hidden>Finding the warmest patch of Alabama...</div>
+    <main id="menu" class="overlay">
+      <div class="cover-photo"></div>
+      <div class="cover-shade"></div>
+      <section class="cover-content">
+        <p class="eyebrow">A VERY IMPORTANT CAT ERRAND</p>
+        <h1>Blue<br><i>in Troy.</i></h1>
+        <p class="intro">One very particular cat. One Alabama morning.<br>A town that has not adequately secured its breakfast.</p>
+        <button id="meet-blue" class="primary">Meet the real Blue <span>↗</span></button>
+        <button id="start" class="quiet">Play Blue’s morning →</button>
+        <button id="continue" class="quiet" hidden>Continue my extremely important business</button>
+        <div class="cover-bottom"><span>BLUE · TROY, ALABAMA · IN DEVELOPMENT</span><button id="about">About Blue &amp; this build</button></div>
+      </section>
+    </main>
+    <div id="hud" hidden>
+      <header class="topbar">
+        <button class="wordmark" id="pause-link" aria-label="Pause game">Blue <i>in Troy.</i></button>
+        <span id="district">THE FRONT PORCH</span>
+        <nav>
+          <button id="photo-button" aria-label="Portrait mode (P)" title="Portrait mode (P)"><svg viewBox="0 0 24 24"><path d="M3 7h5l1.5-3h5L16 7h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+          <button id="journal-button" title="Field notes (J)">Field notes <span id="count">0 / 8</span></button>
+        </nav>
+      </header>
+      <aside class="mission">
+        <p class="eyebrow" id="chapter"></p><h2 id="objective"></h2>
+        <p id="hint"></p><div id="subtasks"></div>
+      </aside>
+      <div class="map-wrap"><canvas id="map" width="320" height="320" aria-label="Map of Court Square; find the gold target. North is up."></canvas><span id="range"></span></div>
+      <div id="bearing" hidden><svg viewBox="0 0 28 28"><path d="M14 3 24 23l-10-5-10 5Z"/></svg></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="interaction"><kbd>E</kbd><span></span></div>
+      <div class="bottom"><div class="controls">
+        <span><kbd>W A S D</kbd> Move</span><span><kbd>Space</kbd> Jump</span><span><kbd>E</kbd> Paw</span>
+        <span><kbd>M</kbd> Meow</span><span><kbd>F</kbd> Face goal</span><span><kbd>P</kbd> Portrait</span>
+        <span>Drag to look · Scroll to zoom</span>
+      </div><div class="stamina"><div><i id="stamina"></i></div><small>Shift · Sprint</small></div></div>
+      <div id="caption" aria-live="polite"></div>
+    </div>
+    <button id="exit-photo" hidden>Drag to orbit · Scroll to zoom · P to return</button>
+    <dialog id="journal">
+      <div class="dialog-top"><p class="eyebrow">BLUE'S FIELD NOTES</p><button class="close" aria-label="Close journal">×</button></div>
+      <h2>A small town.<br><i>A large to-do list.</i></h2>
+      <p id="journal-summary"></p><div id="journal-list"></div>
+      <p class="footnote">Move with WASD or the arrow keys. Shift sprints, C creeps and Space jumps. E uses a paw, M meows.<br>Drag to orbit, scroll to zoom. F looks toward the goal, R looks ahead, P frames a portrait. J opens these notes. Esc pauses.</p>
+      <button id="sound" class="secondary">Sound: on</button>
+    </dialog>
+    <dialog id="about-dialog">
+      <div class="dialog-top"><p class="eyebrow">MEET THE LOCAL MANAGEMENT</p><button class="close" aria-label="Close about">×</button></div>
+      <img class="blue-portrait" src="./assets/blue-cutout.webp" alt="Blue with his blue-gray coat, green eyes and long whiskers" />
+      <h2>This is Blue.</h2>
+      <p>A connoisseur of breakfast. Not an elected official, despite what he tells the pigeons of Troy, Alabama.</p>
+      <p>The title portrait is Blue himself, cut out locally. His playable double uses a reshaped, rigged cat mesh with facial details from his photos. His build, tail and movement are interpretations, not a scan.</p>
+      <p>Explore a compressed version of Court Square, with shopfronts from 2010 and 2017. The porch, errands and some of the streets are fictional. This isn’t a current street map.</p>
+      <details><summary>Photography and asset credits</summary>
+        <p>North shopfronts adapted from <a href="https://www.loc.gov/item/2010638578/">Troy, 07164</a> and <a href="https://www.loc.gov/item/2010638576/">07162</a>. The George F. Landegger Collection of Alabama Photographs in Carol M. Highsmith’s America, Library of Congress, Prints and Photographs Division. Public domain.</p>
+        <p>West row: <a href="https://commons.wikimedia.org/wiki/File:Downtown_Troy_1.jpg">Downtown Troy 1</a> and <a href="https://commons.wikimedia.org/wiki/File:Western_Side_of_Downtown_Troy.jpg">Western Side of Downtown Troy</a> by Kreeder13. The radio, keystone, deli, glow, dance, restaurant, lobby and shopfront texture images are cropped, perspective-corrected and color-adjusted, released under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Also referenced: <a href="https://commons.wikimedia.org/wiki/File:Corner_of_Byrd_Drugs_in_downtown_Troy.jpg">Byrd corner</a> and <a href="https://commons.wikimedia.org/wiki/File:Downtown_Troy_3.jpg">square</a>, same author and license.</p>
+        <p><a href="https://grab3d.com/models/animals/cat/">Grab3D</a> feline base (AI-assisted, Blender cleanup); modified locally for Blue. <a href="https://polyhaven.com/">Poly Haven</a>: Kloofendal sky, surface maps, leaf and grass atlases, cafe setting, rocker, crates, fire hydrants, flowers and croissant. <a href="https://mint.gg/free-3d-models">Mint</a>: city pigeon, sardine fish, blue sedan and single-cab pickup. Meow by <a href="https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav">freemaster2</a> and a loop from <a href="https://freesound.org/people/MamickaBeeGames/sounds/801600/">Birds in the Morning</a> by MamickaBeeGames. These sources are <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+      </details>
+    </dialog>
+    <dialog id="pause">
+      <p class="eyebrow">MANAGEMENT IS ON BREAK</p><h2>Be right back.<br><i>Or possibly not.</i></h2>
+      <button id="resume" class="primary">Back to business</button>
+      <button id="return-home" class="quiet">Return to the porch</button>
+      <button id="title" class="quiet">Title screen</button><p class="footnote" id="save-state"></p>
+    </dialog>
+    <dialog id="ending"><p class="eyebrow">A PERFECTLY PRODUCTIVE MORNING</p><h2>Troy is safe.<br><i>From productivity.</i></h2><p id="ending-text"></p><img class="ending-photo" src="./assets/blue-cutout.webp" alt="Blue, the real supervisor" /><button id="explore" class="primary">Stay a little longer</button><p class="footnote">Starring Blue as himself. Zero remorse was expressed.</p></dialog>
+    <div id="fatal" hidden role="alert"></div>
+  </body>
+</html>
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
